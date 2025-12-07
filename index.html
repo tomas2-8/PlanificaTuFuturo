@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Planifica tu Futuro - Ahorro Estudiantil</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            color: white;
+            margin-bottom: 30px;
+        }
+
+        header h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        header p {
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .card h2 {
+            color: #667eea;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 10px;
+        }
+
+        .input-group {
+            margin-bottom: 15px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .input-group input {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s;
+        }
+
+        .input-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .two-column {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .results {
+            display: none;
+        }
+
+        .results.active {
+            display: block;
+        }
+
+        .result-item {
+            padding: 15px;
+            margin-bottom: 10px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .positive {
+            background: #d4edda;
+            color: #155724;
+            border-left: 5px solid #28a745;
+        }
+
+        .negative {
+            background: #f8d7da;
+            color: #721c24;
+            border-left: 5px solid #dc3545;
+        }
+
+        .neutral {
+            background: #fff3cd;
+            color: #856404;
+            border-left: 5px solid #ffc107;
+        }
+
+        #chart {
+            margin-top: 20px;
+            height: 300px;
+            background: #f8f9fa;
+            border-radius: 8px;
+            padding: 20px;
+        }
+
+        .projection-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .projection-table th,
+        .projection-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e0e0e0;
+        }
+
+        .projection-table th {
+            background: #667eea;
+            color: white;
+            font-weight: 600;
+        }
+
+        .projection-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .tips {
+            background: linear-gradient(135deg, #667eea15 0%, #764ba215 100%);
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .tips h3 {
+            color: #667eea;
+            margin-bottom: 15px;
+        }
+
+        .tips ul {
+            margin-left: 20px;
+        }
+
+        .tips li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            .two-column {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 1.8em;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📊 Planifica tu Futuro</h1>
+            <p>Herramienta de Proyección Financiera para Estudiantes</p>
+        </header>
+
+        <div class="card">
+            <h2>💰 Ingresos Mensuales</h2>
+            <div class="input-group">
+                <label>Becas (CLP):</label>
+                <input type="number" id="becas" value="0" min="0">
+            </div>
+            <div class="input-group">
+                <label>Trabajo Parcial (CLP):</label>
+                <input type="number" id="trabajo" value="0" min="0">
+            </div>
+            <div class="input-group">
+                <label>Apoyo Familiar (CLP):</label>
+                <input type="number" id="apoyo" value="0" min="0">
+            </div>
+            <div class="input-group">
+                <label>Otros Ingresos (CLP):</label>
+                <input type="number" id="otros-ingresos" value="0" min="0">
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>💳 Egresos Fijos Mensuales</h2>
+            <div class="two-column">
+                <div class="input-group">
+                    <label>Arriendo (CLP):</label>
+                    <input type="number" id="arriendo" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Servicios (CLP):</label>
+                    <input type="number" id="servicios" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Transporte (CLP):</label>
+                    <input type="number" id="transporte" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Mensualidades (CLP):</label>
+                    <input type="number" id="mensualidades" value="0" min="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🛒 Egresos Variables Mensuales</h2>
+            <div class="two-column">
+                <div class="input-group">
+                    <label>Alimentación (CLP):</label>
+                    <input type="number" id="alimentacion" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Materiales de Estudio (CLP):</label>
+                    <input type="number" id="materiales" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Ocio y Entretenimiento (CLP):</label>
+                    <input type="number" id="ocio" value="0" min="0">
+                </div>
+                <div class="input-group">
+                    <label>Imprevistos (CLP):</label>
+                    <input type="number" id="imprevistos" value="0" min="0">
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>📅 Configuración del Periodo</h2>
+            <div class="input-group">
+                <label>Duración del Semestre (meses):</label>
+                <input type="number" id="duracion" value="6" min="1" max="12">
+            </div>
+            <button onclick="calcular()">Calcular Proyección</button>
+        </div>
+
+        <div class="card results" id="results">
+            <h2>📈 Resultados de tu Proyección Financiera</h2>
+            <div id="resultado-mensual"></div>
+            <div id="resultado-semestral"></div>
+            
+            <h3 style="margin-top: 30px; color: #667eea;">Proyección Mensual</h3>
+            <table class="projection-table" id="proyeccion-tabla"></table>
+
+            <div id="chart"></div>
+
+            <div class="tips">
+                <h3>💡 Consejos Personalizados</h3>
+                <ul id="consejos"></ul>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function calcular() {
+            const becas = parseFloat(document.getElementById('becas').value) || 0;
+            const trabajo = parseFloat(document.getElementById('trabajo').value) || 0;
+            const apoyo = parseFloat(document.getElementById('apoyo').value) || 0;
+            const otrosIngresos = parseFloat(document.getElementById('otros-ingresos').value) || 0;
+
+            const arriendo = parseFloat(document.getElementById('arriendo').value) || 0;
+            const servicios = parseFloat(document.getElementById('servicios').value) || 0;
+            const transporte = parseFloat(document.getElementById('transporte').value) || 0;
+            const mensualidades = parseFloat(document.getElementById('mensualidades').value) || 0;
+
+            const alimentacion = parseFloat(document.getElementById('alimentacion').value) || 0;
+            const materiales = parseFloat(document.getElementById('materiales').value) || 0;
+            const ocio = parseFloat(document.getElementById('ocio').value) || 0;
+            const imprevistos = parseFloat(document.getElementById('imprevistos').value) || 0;
+
+            const duracion = parseInt(document.getElementById('duracion').value) || 6;
+
+            const ingresoTotal = becas + trabajo + apoyo + otrosIngresos;
+            const egresoTotal = arriendo + servicios + transporte + mensualidades + 
+                               alimentacion + materiales + ocio + imprevistos;
+            const flujoMensual = ingresoTotal - egresoTotal;
+            const flujoSemestral = flujoMensual * duracion;
+
+            mostrarResultados(ingresoTotal, egresoTotal, flujoMensual, flujoSemestral, duracion);
+            generarTablaProyeccion(flujoMensual, duracion);
+            generarGrafico(flujoMensual, duracion);
+            generarConsejos(flujoMensual, ingresoTotal, egresoTotal);
+
+            document.getElementById('results').classList.add('active');
+            document.getElementById('results').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function mostrarResultados(ingresos, egresos, flujoMensual, flujoSemestral, duracion) {
+            const formatCLP = (num) => new Intl.NumberFormat('es-CL', { 
+                style: 'currency', 
+                currency: 'CLP',
+                minimumFractionDigits: 0
+            }).format(num);
+
+            const claseMensual = flujoMensual > 0 ? 'positive' : flujoMensual < 0 ? 'negative' : 'neutral';
+            const claseSemestral = flujoSemestral > 0 ? 'positive' : flujoSemestral < 0 ? 'negative' : 'neutral';
+
+            document.getElementById('resultado-mensual').innerHTML = `
+                <div class="result-item ${claseMensual}">
+                    <strong>Flujo Mensual:</strong> ${formatCLP(flujoMensual)}
+                    <br><small>Ingresos: ${formatCLP(ingresos)} | Egresos: ${formatCLP(egresos)}</small>
+                </div>
+            `;
+
+            document.getElementById('resultado-semestral').innerHTML = `
+                <div class="result-item ${claseSemestral}">
+                    <strong>Proyección ${duracion} meses:</strong> ${formatCLP(flujoSemestral)}
+                </div>
+            `;
+        }
+
+        function generarTablaProyeccion(flujoMensual, duracion) {
+            const formatCLP = (num) => new Intl.NumberFormat('es-CL', { 
+                style: 'currency', 
+                currency: 'CLP',
+                minimumFractionDigits: 0
+            }).format(num);
+
+            let html = `
+                <tr>
+                    <th>Mes</th>
+                    <th>Flujo del Mes</th>
+                    <th>Saldo Acumulado</th>
+                </tr>
+            `;
+
+            let saldoAcumulado = 0;
+            for (let i = 1; i <= duracion; i++) {
+                saldoAcumulado += flujoMensual;
+                const clase = saldoAcumulado >= 0 ? 'style="color: green;"' : 'style="color: red;"';
+                html += `
+                    <tr>
+                        <td>Mes ${i}</td>
+                        <td>${formatCLP(flujoMensual)}</td>
+                        <td ${clase}><strong>${formatCLP(saldoAcumulado)}</strong></td>
+                    </tr>
+                `;
+            }
+
+            document.getElementById('proyeccion-tabla').innerHTML = html;
+        }
+
+        function generarGrafico(flujoMensual, duracion) {
+            const canvas = document.getElementById('chart');
+            const ctx = canvas;
+            
+            let html = '<canvas id="graficoCanvas" width="800" height="300"></canvas>';
+            canvas.innerHTML = html;
+            
+            const graficoCanvas = document.getElementById('graficoCanvas');
+            const context = graficoCanvas.getContext('2d');
+            
+            const width = graficoCanvas.width;
+            const height = graficoCanvas.height;
+            const padding = 40;
+            const graphWidth = width - 2 * padding;
+            const graphHeight = height - 2 * padding;
+            
+            let saldoAcumulado = 0;
+            const datos = [0];
+            let maxSaldo = 0;
+            let minSaldo = 0;
+            
+            for (let i = 1; i <= duracion; i++) {
+                saldoAcumulado += flujoMensual;
+                datos.push(saldoAcumulado);
+                maxSaldo = Math.max(maxSaldo, saldoAcumulado);
+                minSaldo = Math.min(minSaldo, saldoAcumulado);
+            }
+            
+            const range = Math.max(Math.abs(maxSaldo), Math.abs(minSaldo)) * 1.2 || 100000;
+            const xStep = graphWidth / duracion;
+            const yScale = graphHeight / (2 * range);
+            const yZero = padding + graphHeight / 2;
+            
+            context.clearRect(0, 0, width, height);
+            
+            context.strokeStyle = '#e0e0e0';
+            context.lineWidth = 1;
+            context.beginPath();
+            context.moveTo(padding, yZero);
+            context.lineTo(width - padding, yZero);
+            context.stroke();
+            
+            context.strokeStyle = '#667eea';
+            context.lineWidth = 3;
+            context.beginPath();
+            
+            for (let i = 0; i <= duracion; i++) {
+                const x = padding + i * xStep;
+                const y = yZero - datos[i] * yScale;
+                
+                if (i === 0) {
+                    context.moveTo(x, y);
+                } else {
+                    context.lineTo(x, y);
+                }
+            }
+            context.stroke();
+            
+            for (let i = 0; i <= duracion; i++) {
+                const x = padding + i * xStep;
+                const y = yZero - datos[i] * yScale;
+                
+                context.fillStyle = datos[i] >= 0 ? '#28a745' : '#dc3545';
+                context.beginPath();
+                context.arc(x, y, 5, 0, 2 * Math.PI);
+                context.fill();
+                
+                context.fillStyle = '#333';
+                context.font = '12px Arial';
+                context.textAlign = 'center';
+                context.fillText(`M${i}`, x, height - 15);
+            }
+        }
+
+        function generarConsejos(flujoMensual, ingresos, egresos) {
+            const consejos = [];
+            
+            if (flujoMensual > 0) {
+                consejos.push('¡Excelente! Tienes un flujo positivo. Considera ahorrar al menos el 20% de tu superávit.');
+                consejos.push('Podrías crear un fondo de emergencia para imprevistos académicos.');
+            } else if (flujoMensual < 0) {
+                consejos.push('⚠️ Tu flujo es negativo. Revisa tus gastos variables y busca áreas donde reducir.');
+                consejos.push('Considera buscar fuentes adicionales de ingresos como tutorías o trabajos freelance.');
+                consejos.push('Prioriza gastos esenciales como alimentación y transporte sobre entretenimiento.');
+            } else {
+                consejos.push('Tu flujo está equilibrado, pero sin margen de ahorro. Intenta reducir gastos pequeños.');
+            }
+            
+            const porcentajeOcio = (document.getElementById('ocio').value / egresos) * 100;
+            if (porcentajeOcio > 15) {
+                consejos.push(`El ocio representa ${porcentajeOcio.toFixed(1)}% de tus gastos. Considera reducirlo a un 10-15%.`);
+            }
+            
+            if (ingresos > 0 && egresos === 0) {
+                consejos.push('Ingresa tus gastos para obtener una proyección más precisa.');
+            }
+            
+            document.getElementById('consejos').innerHTML = consejos.map(c => `<li>${c}</li>`).join('');
+        }
+    </script>
+</body>
+</html>
